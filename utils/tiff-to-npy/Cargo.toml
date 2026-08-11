@@ -1,0 +1,13 @@
+[package]
+name = "tiff-to-npy"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+walkdir = "2.4"
+tiff = "0.9"
+ndarray = "0.15"
+ndarray-npy = "0.8"
+
+[dev-dependencies]
+tempfile = "3.10"
