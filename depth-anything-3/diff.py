@@ -14,17 +14,9 @@ def extract_gt_key(filename):
 
 def extract_pred_key(filename):
     """
-    Example: 'metric_data_T_S02951.png.npy' -> 'T_S02951'
+    Example: 'T_S02951.npy' -> 'T_S02951'
     """
-    name = filename
-    if name.startswith('metric_data_'):
-        name = name[len('metric_data_'):]  # Removes 'metric_data_'
-        
-    p = Path(name)
-    # Recursively strip extensions like .png.npy, .jpg.npy
-    while p.suffix.lower() in ['.npy', '.png', '.jpg', '.jpeg', '.tif', '.tiff']:
-        p = p.with_suffix('')
-    return str(p)
+    return Path(filename).stem  # Simply removes the .npy extension
 
 def compute_metrics(gt, pred):
     """Computes standard depth metrics between valid GT and prediction arrays."""
@@ -119,4 +111,3 @@ if __name__ == '__main__':
     GROUND_TRUTH_DIR = "/projects/kastner/e4e/seathru_dataset_npy/D3/D3/depth"
     
     evaluate_depth(PREDICTIONS_DIR, GROUND_TRUTH_DIR)
-
