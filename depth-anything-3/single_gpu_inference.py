@@ -36,11 +36,12 @@ def main():
                 prediction = model.inference(image=[img_path], process_res=2016)
 
             base_name = os.path.basename(img_path)
+            name_without_ext = os.path.splitext(base_name)[0]
             save_path = os.path.join(output_dir, f"depth_{base_name}")
 
             depth_map = prediction.depth[0]
 
-            np.save(os.path.join(output_dir, f"metric_data_{base_name}.npy"), depth_map)
+            np.save(os.path.join(output_dir, f"{name_without_ext}.npy"), depth_map)
             
             depth_min = depth_map.min()
             depth_max = depth_map.max()
