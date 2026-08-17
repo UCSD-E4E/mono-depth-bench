@@ -1,0 +1,10 @@
+[package]
+name = "dataset_csv_generator"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+walkdir = "2.4"
+ndarray = "0.15"
+ndarray-npy = "0.8"
+csv = "1.3"
