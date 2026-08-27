@@ -1,4 +1,5 @@
 import os
+import argparse
 import numpy as np
 import cv2
 from pathlib import Path
@@ -107,7 +108,23 @@ def evaluate_depth(pred_dir, gt_dir):
         print(f"{name:<18} | {unscaled_mean:<25.3f} | {scaled_mean:.3f}")
 
 if __name__ == '__main__':
-    PREDICTIONS_DIR = "/projects/kastner/e4e/seathru_dataset_processed/D3/depth"
-    GROUND_TRUTH_DIR = "/projects/kastner/e4e/seathru_dataset_npy/D3/D3/depth"
+    parser = argparse.ArgumentParser(description="Evaluate predicted depth maps against ground truth.")
     
-    evaluate_depth(PREDICTIONS_DIR, GROUND_TRUTH_DIR)
+    # Define command-line arguments
+    parser.add_argument(
+        "--pred_dir", 
+        type=str, 
+        required=True, 
+        help="Path to the directory containing prediction .npy files"
+    )
+    parser.add_argument(
+        "--gt_dir", 
+        type=str, 
+        required=True, 
+        help="Path to the directory containing ground truth .npy files"
+    )
+    
+    args = parser.parse_args()
+    
+    evaluate_depth(args.pred_dir, args.gt_dir)
+    
