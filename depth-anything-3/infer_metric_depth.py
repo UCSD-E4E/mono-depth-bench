@@ -17,7 +17,7 @@ def worker(rank, world_size, args):
     # Set master address and port for process group communication
     os.environ['MASTER_ADDR'] = 'localhost'
     os.environ['MASTER_PORT'] = '12355'
-    dist.init_process_group(backend="nccl", rank=rank, world_size=world_size)
+    dist.init_process_group("nccl", rank=rank, world_size=world_size, device_id=rank)
 
     device = torch.device(f"cuda:{rank}")
     torch.cuda.set_device(device)
