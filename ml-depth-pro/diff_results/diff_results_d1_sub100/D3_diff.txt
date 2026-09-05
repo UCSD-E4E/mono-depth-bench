@@ -1,0 +1,83 @@
+Indexed 68 ground truth files from /home/t.zhang.667/Documents/seathru_dataset_npy/D3/D3/depth
+Starting evaluation of 68 files using 12 processes...
+
+Image Key            | Unscaled (Metric) RMSE/AbsRel  | Scaled (Relative) RMSE/AbsRel  | Scale
+---------------------------------------------------------------------------------------------------------
+T_S04860             | RMSE:  0.78  AbsRel: 0.433 | RMSE:  1.04  AbsRel: 0.232 |  0.78x
+T_S04859             | RMSE:  0.92  AbsRel: 0.286 | RMSE:  0.99  AbsRel: 0.274 |  0.94x
+T_S04861             | RMSE:  0.81  AbsRel: 0.753 | RMSE:  1.14  AbsRel: 0.284 |  0.65x
+T_S04867             | RMSE:  0.79  AbsRel: 0.338 | RMSE:  0.73  AbsRel: 0.319 |  1.08x
+T_S04865             | RMSE:  1.02  AbsRel: 0.339 | RMSE:  1.01  AbsRel: 0.340 |  1.01x
+T_S04864             | RMSE:  1.11  AbsRel: 0.273 | RMSE:  1.26  AbsRel: 0.215 |  0.88x
+T_S04863             | RMSE:  1.12  AbsRel: 0.270 | RMSE:  1.19  AbsRel: 0.255 |  0.94x
+T_S04858             | RMSE:  0.81  AbsRel: 0.518 | RMSE:  1.07  AbsRel: 0.254 |  0.76x
+T_S04862             | RMSE:  0.96  AbsRel: 0.326 | RMSE:  0.95  AbsRel: 0.327 |  1.01x
+T_S04866             | RMSE:  0.94  AbsRel: 0.474 | RMSE:  0.79  AbsRel: 0.414 |  1.19x
+T_S04868             | RMSE:  0.72  AbsRel: 0.318 | RMSE:  0.72  AbsRel: 0.273 |  1.14x
+T_S04869             | RMSE:  0.99  AbsRel: 0.504 | RMSE:  0.96  AbsRel: 0.449 |  1.20x
+T_S04856             | RMSE:  1.51  AbsRel: 0.298 | RMSE:  1.25  AbsRel: 0.220 |  1.13x
+T_S04870             | RMSE:  1.06  AbsRel: 0.533 | RMSE:  0.94  AbsRel: 0.525 |  1.11x
+T_S04857             | RMSE:  0.96  AbsRel: 0.466 | RMSE:  1.30  AbsRel: 0.200 |  0.74x
+T_S04871             | RMSE:  0.89  AbsRel: 0.899 | RMSE:  1.10  AbsRel: 0.513 |  0.75x
+T_S04872             | RMSE:  1.15  AbsRel: 0.320 | RMSE:  0.75  AbsRel: 0.171 |  1.29x
+T_S04873             | RMSE:  0.86  AbsRel: 0.303 | RMSE:  0.59  AbsRel: 0.160 |  1.30x
+T_S04874             | RMSE:  0.78  AbsRel: 0.381 | RMSE:  0.79  AbsRel: 0.225 |  1.32x
+T_S04875             | RMSE:  0.71  AbsRel: 0.388 | RMSE:  0.63  AbsRel: 0.278 |  1.36x
+T_S04877             | RMSE:  0.74  AbsRel: 0.256 | RMSE:  0.69  AbsRel: 0.216 |  1.14x
+T_S04876             | RMSE:  0.66  AbsRel: 0.311 | RMSE:  0.66  AbsRel: 0.305 |  0.98x
+T_S04878             | RMSE:  0.65  AbsRel: 0.195 | RMSE:  0.56  AbsRel: 0.177 |  1.08x
+T_S04879             | RMSE:  1.12  AbsRel: 0.470 | RMSE:  0.84  AbsRel: 0.183 |  1.77x
+T_S04884             | RMSE:  1.76  AbsRel: 0.482 | RMSE:  1.09  AbsRel: 0.274 |  1.49x
+T_S04886             | RMSE:  1.00  AbsRel: 0.326 | RMSE:  1.12  AbsRel: 0.263 |  0.91x
+T_S04881             | RMSE:  0.89  AbsRel: 0.588 | RMSE:  0.61  AbsRel: 0.555 |  1.26x
+T_S04887             | RMSE:  0.74  AbsRel: 0.466 | RMSE:  1.04  AbsRel: 0.192 |  0.72x
+T_S04883             | RMSE:  0.99  AbsRel: 0.493 | RMSE:  0.88  AbsRel: 0.511 |  1.12x
+T_S04885             | RMSE:  1.30  AbsRel: 0.287 | RMSE:  1.02  AbsRel: 0.219 |  1.18x
+T_S04882             | RMSE:  1.06  AbsRel: 0.638 | RMSE:  0.86  AbsRel: 0.619 |  1.32x
+T_S04880             | RMSE:  1.28  AbsRel: 0.622 | RMSE:  1.53  AbsRel: 0.388 |  1.88x
+T_S04888             | RMSE:  0.72  AbsRel: 0.514 | RMSE:  1.03  AbsRel: 0.273 |  0.75x
+T_S04889             | RMSE:  0.74  AbsRel: 0.530 | RMSE:  0.96  AbsRel: 0.333 |  0.80x
+T_S04890             | RMSE:  1.23  AbsRel: 0.289 | RMSE:  1.36  AbsRel: 0.267 |  0.93x
+T_S04891             | RMSE:  1.30  AbsRel: 0.339 | RMSE:  0.84  AbsRel: 0.159 |  1.33x
+T_S04892             | RMSE:  1.07  AbsRel: 0.186 | RMSE:  1.03  AbsRel: 0.185 |  1.02x
+T_S04893             | RMSE:  0.85  AbsRel: 0.395 | RMSE:  1.19  AbsRel: 0.242 |  0.79x
+T_S04895             | RMSE:  1.17  AbsRel: 0.324 | RMSE:  1.33  AbsRel: 0.283 |  0.92x
+T_S04894             | RMSE:  0.95  AbsRel: 0.483 | RMSE:  1.47  AbsRel: 0.256 |  0.73x
+T_S04898             | RMSE:  1.42  AbsRel: 0.523 | RMSE:  1.64  AbsRel: 0.519 |  1.11x
+T_S04897             | RMSE:  0.82  AbsRel: 0.295 | RMSE:  1.03  AbsRel: 0.246 |  0.89x
+T_S04896             | RMSE:  1.17  AbsRel: 0.342 | RMSE:  0.93  AbsRel: 0.303 |  1.12x
+T_S04900             | RMSE:  0.82  AbsRel: 0.330 | RMSE:  0.79  AbsRel: 0.317 |  1.04x
+T_S04899             | RMSE:  1.34  AbsRel: 0.450 | RMSE:  1.29  AbsRel: 0.371 |  0.88x
+T_S04903             | RMSE:  0.48  AbsRel: 0.324 | RMSE:  0.62  AbsRel: 0.183 |  0.82x
+T_S04901             | RMSE:  0.90  AbsRel: 0.385 | RMSE:  1.29  AbsRel: 0.206 |  1.37x
+T_S04902             | RMSE:  0.80  AbsRel: 0.441 | RMSE:  0.90  AbsRel: 0.384 |  1.16x
+T_S04904             | RMSE:  0.87  AbsRel: 0.281 | RMSE:  0.43  AbsRel: 0.119 |  1.29x
+T_S04905             | RMSE:  0.81  AbsRel: 0.233 | RMSE:  0.46  AbsRel: 0.101 |  1.22x
+T_S04906             | RMSE:  1.26  AbsRel: 0.454 | RMSE:  0.56  AbsRel: 0.130 |  1.70x
+T_S04907             | RMSE:  0.95  AbsRel: 0.215 | RMSE:  0.69  AbsRel: 0.114 |  1.15x
+T_S04908             | RMSE:  0.25  AbsRel: 0.052 | RMSE:  0.29  AbsRel: 0.055 |  0.96x
+T_S04909             | RMSE:  0.26  AbsRel: 0.115 | RMSE:  0.37  AbsRel: 0.052 |  0.88x
+T_S04914             | RMSE:  0.72  AbsRel: 0.371 | RMSE:  0.32  AbsRel: 0.090 |  1.61x
+T_S04910             | RMSE:  0.95  AbsRel: 0.318 | RMSE:  0.25  AbsRel: 0.048 |  1.43x
+T_S04913             | RMSE:  0.72  AbsRel: 0.392 | RMSE:  0.51  AbsRel: 0.090 |  1.68x
+T_S04912             | RMSE:  0.77  AbsRel: 0.445 | RMSE:  0.98  AbsRel: 0.120 |  1.90x
+T_S04911             | RMSE:  0.75  AbsRel: 0.304 | RMSE:  0.23  AbsRel: 0.047 |  1.40x
+T_S04915             | RMSE:  0.91  AbsRel: 0.417 | RMSE:  0.50  AbsRel: 0.116 |  1.86x
+T_S04917             | RMSE:  0.99  AbsRel: 0.463 | RMSE:  0.43  AbsRel: 0.106 |  2.03x
+T_S04916             | RMSE:  0.67  AbsRel: 0.312 | RMSE:  0.41  AbsRel: 0.102 |  1.58x
+T_S04918             | RMSE:  0.76  AbsRel: 0.389 | RMSE:  0.36  AbsRel: 0.094 |  1.77x
+T_S04919             | RMSE:  0.41  AbsRel: 0.215 | RMSE:  0.43  AbsRel: 0.108 |  1.37x
+T_S04921             | RMSE:  0.77  AbsRel: 0.380 | RMSE:  0.20  AbsRel: 0.077 |  0.74x
+T_S04920             | RMSE:  0.39  AbsRel: 0.138 | RMSE:  0.22  AbsRel: 0.077 |  0.89x
+T_S04923             | RMSE:  0.49  AbsRel: 0.319 | RMSE:  0.09  AbsRel: 0.049 |  0.76x
+T_S04922             | RMSE:  0.72  AbsRel: 0.403 | RMSE:  0.11  AbsRel: 0.057 |  0.70x
+
+======================================================================
+FINAL DATASET AVERAGES (n=68)
+======================================================================
+Metric             | Unscaled (Out-of-box)     | Scaled (Relative)
+----------------------------------------------------------------------
+RMSE (meters) ↓    | 0.902                     | 0.819
+MAE (meters) ↓     | 0.510                     | 0.295
+AbsRel ↓           | 0.381                     | 0.237
+Delta1 (d1) ↑      | 0.477                     | 0.909

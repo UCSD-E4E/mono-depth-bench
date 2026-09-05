@@ -1,0 +1,58 @@
+Indexed 43 ground truth files from /home/t.zhang.667/Documents/seathru_dataset_npy/D5/D5/depth
+Starting evaluation of 43 files using 12 processes...
+
+Image Key            | Unscaled (Metric) RMSE/AbsRel  | Scaled (Relative) RMSE/AbsRel  | Scale
+---------------------------------------------------------------------------------------------------------
+LFT_3383             | RMSE:  3.47  AbsRel: 4.909 | RMSE:  3.76  AbsRel: 5.225 |  1.07x
+LFT_3377             | RMSE:  3.37  AbsRel: 4.019 | RMSE:  4.01  AbsRel: 4.541 |  1.15x
+LFT_3381             | RMSE:  5.67  AbsRel: 5.819 | RMSE:  4.14  AbsRel: 4.636 |  0.82x
+LFT_3376             | RMSE:  3.24  AbsRel: 3.574 | RMSE:  4.20  AbsRel: 5.233 |  1.59x
+LFT_3378             | RMSE:  3.97  AbsRel: 4.654 | RMSE:  4.98  AbsRel: 5.505 |  1.20x
+LFT_3380             | RMSE:  6.18  AbsRel: 6.628 | RMSE:  4.35  AbsRel: 5.155 |  0.80x
+LFT_3375             | RMSE:  3.80  AbsRel: 3.004 | RMSE:  4.83  AbsRel: 5.540 |  2.19x
+LFT_3382             | RMSE:  2.83  AbsRel: 3.554 | RMSE:  3.70  AbsRel: 4.940 |  1.46x
+LFT_3384             | RMSE:  7.19  AbsRel: 9.119 | RMSE:  3.25  AbsRel: 5.356 |  0.62x
+LFT_3385             | RMSE:  3.13  AbsRel: 3.473 | RMSE:  3.57  AbsRel: 5.602 |  1.76x
+LFT_3374             | RMSE:  4.77  AbsRel: 4.935 | RMSE:  2.36  AbsRel: 3.141 |  0.68x
+LFT_3379             | RMSE:  6.45  AbsRel: 6.370 | RMSE:  5.81  AbsRel: 5.882 |  0.93x
+LFT_3386             | RMSE:  5.73  AbsRel: 5.479 | RMSE:  3.99  AbsRel: 4.121 |  0.78x
+LFT_3387             | RMSE:  3.05  AbsRel: 4.024 | RMSE:  3.49  AbsRel: 4.376 |  1.09x
+LFT_3391             | RMSE:  4.11  AbsRel: 4.923 | RMSE:  5.12  AbsRel: 5.742 |  1.18x
+LFT_3388             | RMSE:  9.75  AbsRel: 11.076 | RMSE:  7.36  AbsRel: 8.817 |  0.80x
+LFT_3390             | RMSE:  3.77  AbsRel: 3.267 | RMSE:  4.64  AbsRel: 5.619 |  1.94x
+LFT_3392             | RMSE:  5.25  AbsRel: 5.910 | RMSE:  3.84  AbsRel: 4.767 |  0.82x
+LFT_3396             | RMSE:  9.53  AbsRel: 9.494 | RMSE:  7.12  AbsRel: 7.518 |  0.81x
+LFT_3393             | RMSE:  9.82  AbsRel: 11.783 | RMSE:  5.09  AbsRel: 7.429 |  0.65x
+LFT_3395             | RMSE:  3.16  AbsRel: 3.900 | RMSE:  4.15  AbsRel: 5.353 |  1.45x
+LFT_3394             | RMSE:  4.28  AbsRel: 5.416 | RMSE:  3.66  AbsRel: 4.935 |  0.92x
+LFT_3397             | RMSE:  4.68  AbsRel: 4.877 | RMSE:  2.82  AbsRel: 3.597 |  0.77x
+LFT_3389             | RMSE:  2.12  AbsRel: 1.973 | RMSE:  2.44  AbsRel: 2.408 |  1.32x
+LFT_3398             | RMSE:  6.68  AbsRel: 6.369 | RMSE:  4.27  AbsRel: 4.646 |  0.75x
+LFT_3399             | RMSE:  4.62  AbsRel: 4.965 | RMSE:  3.09  AbsRel: 3.778 |  0.79x
+LFT_3400             | RMSE: 12.66  AbsRel: 12.003 | RMSE:  6.34  AbsRel: 7.005 |  0.61x
+LFT_3401             | RMSE:  6.21  AbsRel: 6.553 | RMSE:  3.07  AbsRel: 4.122 |  0.67x
+LFT_3403             | RMSE:  2.82  AbsRel: 2.260 | RMSE:  3.06  AbsRel: 3.529 |  1.87x
+LFT_3402             | RMSE:  6.58  AbsRel: 5.783 | RMSE:  3.50  AbsRel: 3.524 |  0.65x
+LFT_3407             | RMSE: 11.29  AbsRel: 15.941 | RMSE:  5.55  AbsRel: 9.625 |  0.62x
+LFT_3406             | RMSE:  4.47  AbsRel: 7.273 | RMSE:  5.19  AbsRel: 8.111 |  1.12x
+LFT_3405             | RMSE: 10.21  AbsRel: 10.357 | RMSE:  3.89  AbsRel: 5.152 |  0.54x
+LFT_3404             | RMSE:  3.00  AbsRel: 2.482 | RMSE:  3.43  AbsRel: 4.297 |  2.05x
+LFT_3409             | RMSE:  5.18  AbsRel: 5.740 | RMSE:  2.48  AbsRel: 3.556 |  0.66x
+LFT_3408             | RMSE:  2.69  AbsRel: 4.302 | RMSE:  3.53  AbsRel: 5.254 |  1.26x
+LFT_3410             | RMSE:  2.16  AbsRel: 3.473 | RMSE:  2.31  AbsRel: 3.678 |  1.06x
+LFT_3411             | RMSE:  1.68  AbsRel: 1.561 | RMSE:  1.72  AbsRel: 1.845 |  1.37x
+LFT_3412             | RMSE:  1.86  AbsRel: 2.065 | RMSE:  1.75  AbsRel: 1.957 |  0.95x
+LFT_3413             | RMSE:  2.39  AbsRel: 2.403 | RMSE:  1.19  AbsRel: 1.220 |  0.62x
+LFT_3414             | RMSE:  2.05  AbsRel: 2.037 | RMSE:  1.21  AbsRel: 1.084 |  0.62x
+LFT_3416             | RMSE:  7.66  AbsRel: 6.123 | RMSE:  3.04  AbsRel: 2.544 |  0.48x
+LFT_3415             | RMSE:  1.05  AbsRel: 1.105 | RMSE:  1.23  AbsRel: 0.981 |  0.85x
+
+======================================================================
+FINAL DATASET AVERAGES (n=43)
+======================================================================
+Metric             | Unscaled (Out-of-box)     | Scaled (Relative)
+----------------------------------------------------------------------
+RMSE (meters) ↓    | 4.990                     | 3.781
+MAE (meters) ↓     | 2.757                     | 1.252
+AbsRel ↓           | 5.465                     | 4.682
+Delta1 (d1) ↑      | 0.339                     | 0.873
