@@ -1,0 +1,11 @@
+[package]
+name = "depth_to_png"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tiff = "0.11"
+npyz = { version = "0.9", features = ["half"] }
+image = "0.25"
+colorous = "1.0"
+font8x8 = "0.3"
