@@ -111,8 +111,15 @@ def configure_xaxis(ax, num_items: int, max_ticks=10):
     ax.set_xlim(-0.5, num_items - 0.5)
 
 
-def apply_split_overlay(ax, split_n: int, total_items: int, show_labels: bool = True, include_in_legend: bool = False):
-    """Shades and labels the 'training/verification' and 'unseen' regions on an axis."""
+def apply_split_overlay(
+    ax,
+    split_n: int,
+    total_items: int,
+    show_labels: bool = True,
+    include_in_legend: bool = False,
+    unseen_pos_frac: float = 0.35,
+):
+    """Shades and labels the 'training/verification' and 'unseen' regions on an axis (B&W friendly)."""
     if split_n is None or split_n <= 0 or split_n >= total_items:
         return
 
@@ -120,15 +127,32 @@ def apply_split_overlay(ax, split_n: int, total_items: int, show_labels: bool = 
     train_label = f"training/verification (n={split_n})" if include_in_legend else "_nolegend_"
     unseen_label = f"unseen (n={total_items - split_n})" if include_in_legend else "_nolegend_"
 
-    ax.axvspan(-0.5, boundary, color="#d0e8ff", alpha=0.30, label=train_label, zorder=0)
-    ax.axvspan(boundary, total_items - 0.5, color="#ffe8d0", alpha=0.30, label=unseen_label, zorder=0)
-    ax.axvline(boundary, color="#d62728", linestyle="--", linewidth=2.0, alpha=0.9, zorder=4)
+    # Subtle grayscale-distinct shading + light hatching on training region for B&W print clarity
+    ax.axvspan(
+        -0.5,
+        boundary,
+        facecolor="#dceaf7",
+        edgecolor="#b0c4de",
+        hatch="///",
+        alpha=0.35,
+        label=train_label,
+        zorder=0,
+    )
+    ax.axvspan(
+        boundary,
+        total_items - 0.5,
+        facecolor="#fdf2e9",
+        alpha=0.35,
+        label=unseen_label,
+        zorder=0,
+    )
+    ax.axvline(boundary, color="#333333", linestyle="-.", linewidth=2.0, alpha=0.9, zorder=4)
 
     if show_labels:
         trans = ax.get_xaxis_transform()
         train_center = (boundary - 0.5) / 2.0
-        unseen_center = boundary + (total_items - 0.5 - boundary) / 2.0
-        badge_style = dict(boxstyle="round,pad=0.35", alpha=0.92, lw=1.0)
+        unseen_center = boundary + (total_items - 0.5 - boundary) * unseen_pos_frac
+        badge_style = dict(boxstyle="round,pad=0.35", alpha=0.94, lw=1.1)
 
         ax.text(
             train_center,
@@ -139,9 +163,9 @@ def apply_split_overlay(ax, split_n: int, total_items: int, show_labels: bool = 
             va="top",
             fontsize=11,
             fontweight="bold",
-            color="#0b4f6c",
-            bbox=dict(**badge_style, facecolor="#e6f3ff", edgecolor="#0b4f6c"),
-            zorder=5,
+            color="#0b3c5d",
+            bbox=dict(**badge_style, facecolor="#eef6fc", edgecolor="#0b3c5d"),
+            zorder=6,
         )
         ax.text(
             unseen_center,
@@ -152,9 +176,9 @@ def apply_split_overlay(ax, split_n: int, total_items: int, show_labels: bool = 
             va="top",
             fontsize=11,
             fontweight="bold",
-            color="#7f2704",
-            bbox=dict(**badge_style, facecolor="#fff0e6", edgecolor="#7f2704"),
-            zorder=5,
+            color="#4a1c03",
+            bbox=dict(**badge_style, facecolor="#fff8f2", edgecolor="#4a1c03"),
+            zorder=6,
         )
 
 
@@ -176,6 +200,7 @@ def plot_overlay(
 ):
     num_items = len(keys)
     x = np.arange(num_items)
+    mark_step = max(1, num_items // 12)  # Sparse markers so curves stay B&W-distinguishable without clutter
 
     nat_rmse, nat_absrel, nat_scale = native_series
     sub_rmse, sub_absrel, sub_scale = sub_series
@@ -206,9 +231,9 @@ def plot_overlay(
 
     ax1 = fig1.add_subplot(gs[0])
     ax_leg = fig1.add_subplot(gs[1])
-    ax_leg.axis("off")  # Dedicated panel strictly for the legend below X-axis label
+    ax_leg.axis("off")
 
-    apply_split_overlay(ax1, split_n, num_items, show_labels=True, include_in_legend=False)
+    apply_split_overlay(ax1, split_n, num_items, show_labels=True, include_in_legend=False, unseen_pos_frac=0.35)
 
     # RMSE (Blues): Native (:), D2_sub_100 (--), D2_scatter_100 (-)
     ax1.plot(x, s_nat_rmse, label="Native - RMSE (m) (lower is better)", color="#4292c6", linestyle=":", linewidth=2.2, alpha=0.85, zorder=3)
@@ -227,7 +252,6 @@ def plot_overlay(
 
     ax1.axhline(1.0, color="black", linestyle="-.", linewidth=1.4, alpha=0.7, label="Ideal Scale (1.0x)", zorder=2)
 
-    # Apply Y-axis cap if specified, otherwise add 12% headroom for the badges
     ymin, ymax = ax1.get_ylim()
     if cap is not None:
         ax1.set_ylim(max(0.0, ymin), cap)
@@ -239,7 +263,6 @@ def plot_overlay(
     ax1.grid(True, linestyle=":", alpha=0.6, zorder=1)
     configure_xaxis(ax1, num_items, max_ticks=12)
 
-    # Render legend cleanly inside the dedicated bottom subplot panel (3 columns)
     handles, labels = ax1.get_legend_handles_labels()
     ax_leg.legend(
         handles,
@@ -259,9 +282,10 @@ def plot_overlay(
     print(f"Saved 3:2 landscape combined graph ({int(9*dpi)}x{int(6*dpi)} px) to: {combined_path}")
 
     # =========================================================================
-    # 2. Stacked Subplots -> 2:3 Portrait Ratio (7x10.5 in @ 150 DPI)
+    # 2. Stacked Subplots -> 1:1 Square Ratio (7.5x7.5 in @ 150 DPI)
+    #    B&W Printer Optimized: Distinct Line Styles + Markers + Luminance Contrast
     # =========================================================================
-    fig2, axes = plt.subplots(3, 1, figsize=(7, 10.5), dpi=dpi, sharex=True, layout="constrained")
+    fig2, axes = plt.subplots(3, 1, figsize=(7.5, 7.5), dpi=dpi, sharex=True, layout="constrained")
 
     panels = [
         (axes[0], nat_rmse, sub_rmse, sct_rmse, s_nat_rmse, s_sub_rmse, s_sct_rmse, "RMSE (m)\n(lower is better)", False, cap_rmse if cap_rmse is not None else cap),
@@ -270,37 +294,90 @@ def plot_overlay(
     ]
 
     for idx, (ax, raw_nat, raw_sub, raw_sct, sm_nat, sm_sub, sm_sct, ylabel, is_scale, panel_cap) in enumerate(panels):
-        apply_split_overlay(ax, split_n, num_items, show_labels=(idx == 0), include_in_legend=False)
+        apply_split_overlay(ax, split_n, num_items, show_labels=(idx == 0), include_in_legend=False, unseen_pos_frac=0.35)
 
         if show_raw:
-            ax.plot(x, raw_nat, color="#1f77b4", linewidth=0.8, alpha=0.18, zorder=2)
-            ax.plot(x, raw_sub, color="#ff7f0e", linewidth=0.8, alpha=0.18, zorder=2)
-            ax.plot(x, raw_sct, color="#2ca02c", linewidth=0.8, alpha=0.18, zorder=2)
+            ax.plot(x, raw_nat, color="#084594", linestyle=":", linewidth=0.8, alpha=0.20, zorder=2)
+            ax.plot(x, raw_sub, color="#d95f02", linestyle="--", linewidth=0.8, alpha=0.20, zorder=2)
+            ax.plot(x, raw_sct, color="#1a1a1a", linestyle="-", linewidth=0.8, alpha=0.20, zorder=2)
 
-        ax.plot(x, sm_nat, label="Native", color="#1f77b4", linewidth=2.5, alpha=0.90, zorder=3)
-        ax.plot(x, sm_sub, label="D2_sub_100", color="#ff7f0e", linewidth=2.5, alpha=0.90, zorder=4)
-        ax.plot(x, sm_sct, label="D2_scatter_100", color="#2ca02c", linewidth=2.5, alpha=0.90, zorder=5)
+        # Native: Medium-Dark Blue + Dotted + Open Circle Markers
+        ax.plot(
+            x,
+            sm_nat,
+            label="Native",
+            color="#08519c",
+            linestyle=":",
+            linewidth=2.4,
+            marker="o",
+            markevery=mark_step,
+            markersize=5.5,
+            markerfacecolor="white",
+            markeredgewidth=1.6,
+            zorder=3,
+        )
+
+        # D2_sub_100: Lighter/Medium Orange-Red + Dashed + Triangle Markers
+        ax.plot(
+            x,
+            sm_sub,
+            label="D2_sub_100",
+            color="#d95f02",
+            linestyle="--",
+            linewidth=2.4,
+            marker="^",
+            markevery=(mark_step // 3, mark_step),  # Offset markers so they don't stack on top of Native
+            markersize=6.0,
+            markerfacecolor="#d95f02",
+            markeredgecolor="white",
+            markeredgewidth=0.7,
+            zorder=4,
+        )
+
+        # D2_scatter_100: Near-Black Charcoal + Solid + Square Markers
+        ax.plot(
+            x,
+            sm_sct,
+            label="D2_scatter_100",
+            color="#111111",
+            linestyle="-",
+            linewidth=2.7,
+            marker="s",
+            markevery=(2 * mark_step // 3, mark_step),  # Offset markers from both Native and D2_sub_100
+            markersize=5.2,
+            markerfacecolor="#111111",
+            markeredgecolor="white",
+            markeredgewidth=0.7,
+            zorder=5,
+        )
 
         if is_scale:
-            ax.axhline(1.0, color="black", linestyle="--", linewidth=1.4, alpha=0.75, label="1.0x Ref", zorder=2)
+            ax.axhline(1.0, color="#555555", linestyle="-.", linewidth=1.3, alpha=0.85, label="1.0x Ref", zorder=2)
 
         p_ymin, p_ymax = ax.get_ylim()
         if panel_cap is not None:
             ax.set_ylim(max(0.0, p_ymin), panel_cap)
         elif idx == 0:
-            ax.set_ylim(p_ymin, p_ymax * 1.15)
+            ax.set_ylim(p_ymin, p_ymax * 1.18)
 
-        ax.set_ylabel(ylabel, fontsize=13, fontweight="bold")
-        ax.tick_params(axis="y", labelsize=12)
-        ax.grid(True, linestyle=":", alpha=0.6, zorder=1)
-        ax.legend(loc="upper right", fontsize=10.5, frameon=True, framealpha=0.9)
+        ax.set_ylabel(ylabel, fontsize=12, fontweight="bold")
+        ax.tick_params(axis="y", labelsize=11.5)
+        ax.grid(True, linestyle=":", color="#999999", alpha=0.5, zorder=1)
+        ax.legend(
+            loc="upper right",
+            fontsize=10,
+            frameon=True,
+            framealpha=0.95,
+            edgecolor="#666666",
+            handlelength=2.8,  # Longer legend line sample so dashes/dots/markers show clearly
+        )
 
     axes[2].set_xlabel("Image Index (Ascending Order)", fontsize=13, fontweight="bold", labelpad=6)
     configure_xaxis(axes[2], num_items, max_ticks=10)
 
     subplots_path = f"{output_prefix}_subplots.png"
     fig2.savefig(subplots_path, dpi=dpi)
-    print(f"Saved 2:3 portrait subplots graph ({int(7*dpi)}x{int(10.5*dpi)} px) to: {subplots_path}")
+    print(f"Saved 1:1 square B&W-friendly subplots graph ({int(7.5*dpi)}x{int(7.5*dpi)} px) to: {subplots_path}")
 
     if show_plot:
         plt.show()
@@ -346,7 +423,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--show-raw",
         action="store_true",
-        help="Show faint unsmoothed raw lines in the background of the 2:3 subplot view",
+        help="Show faint unsmoothed raw lines in the background of the subplot view",
     )
     parser.add_argument("-o", "--output", default="comparison", help="Output filename prefix (default: 'comparison')")
     parser.add_argument("--show", action="store_true", help="Display interactive matplotlib windows")
