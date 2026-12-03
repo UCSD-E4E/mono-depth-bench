@@ -3,49 +3,49 @@ Starting evaluation of 43 files using 12 processes...
 
 Image Key            | Unscaled (Metric) RMSE/AbsRel  | Scaled (Relative) RMSE/AbsRel  | Scale
 ---------------------------------------------------------------------------------------------------------
-LFT_3381             | RMSE:  3.20  AbsRel: 3.680 | RMSE:  4.14  AbsRel: 4.636 |  1.29x
-LFT_3379             | RMSE:  3.92  AbsRel: 3.959 | RMSE:  5.81  AbsRel: 5.882 |  1.58x
+LFT_3374             | RMSE:  2.31  AbsRel: 3.095 | RMSE:  2.36  AbsRel: 3.141 |  1.02x
 LFT_3375             | RMSE:  4.34  AbsRel: 2.466 | RMSE:  4.83  AbsRel: 5.540 |  2.97x
+LFT_3376             | RMSE:  4.22  AbsRel: 2.570 | RMSE:  4.20  AbsRel: 5.233 |  2.58x
+LFT_3377             | RMSE:  3.14  AbsRel: 2.954 | RMSE:  4.01  AbsRel: 4.541 |  1.73x
+LFT_3378             | RMSE:  3.77  AbsRel: 3.146 | RMSE:  4.98  AbsRel: 5.505 |  2.00x
+LFT_3379             | RMSE:  3.92  AbsRel: 3.959 | RMSE:  5.81  AbsRel: 5.882 |  1.58x
+LFT_3380             | RMSE:  3.30  AbsRel: 3.754 | RMSE:  4.35  AbsRel: 5.155 |  1.45x
+LFT_3381             | RMSE:  3.20  AbsRel: 3.680 | RMSE:  4.14  AbsRel: 4.636 |  1.29x
+LFT_3382             | RMSE:  3.81  AbsRel: 2.578 | RMSE:  3.70  AbsRel: 4.940 |  2.34x
 LFT_3383             | RMSE:  3.13  AbsRel: 3.257 | RMSE:  3.76  AbsRel: 5.225 |  1.79x
 LFT_3384             | RMSE:  3.32  AbsRel: 5.446 | RMSE:  3.25  AbsRel: 5.356 |  0.98x
-LFT_3382             | RMSE:  3.81  AbsRel: 2.578 | RMSE:  3.70  AbsRel: 4.940 |  2.34x
-LFT_3380             | RMSE:  3.30  AbsRel: 3.754 | RMSE:  4.35  AbsRel: 5.155 |  1.45x
 LFT_3385             | RMSE:  4.02  AbsRel: 2.638 | RMSE:  3.57  AbsRel: 5.602 |  2.64x
-LFT_3378             | RMSE:  3.77  AbsRel: 3.146 | RMSE:  4.98  AbsRel: 5.505 |  2.00x
-LFT_3376             | RMSE:  4.22  AbsRel: 2.570 | RMSE:  4.20  AbsRel: 5.233 |  2.58x
-LFT_3374             | RMSE:  2.31  AbsRel: 3.095 | RMSE:  2.36  AbsRel: 3.141 |  1.02x
-LFT_3377             | RMSE:  3.14  AbsRel: 2.954 | RMSE:  4.01  AbsRel: 4.541 |  1.73x
 LFT_3386             | RMSE:  3.32  AbsRel: 3.556 | RMSE:  3.99  AbsRel: 4.121 |  1.20x
 LFT_3387             | RMSE:  2.91  AbsRel: 2.772 | RMSE:  3.49  AbsRel: 4.376 |  1.78x
 LFT_3388             | RMSE:  4.92  AbsRel: 6.120 | RMSE:  7.36  AbsRel: 8.817 |  1.49x
-LFT_3390             | RMSE:  4.96  AbsRel: 2.268 | RMSE:  4.64  AbsRel: 5.619 |  3.41x
 LFT_3389             | RMSE:  2.95  AbsRel: 1.652 | RMSE:  2.44  AbsRel: 2.408 |  1.92x
+LFT_3390             | RMSE:  4.96  AbsRel: 2.268 | RMSE:  4.64  AbsRel: 5.619 |  3.41x
 LFT_3391             | RMSE:  3.47  AbsRel: 3.619 | RMSE:  5.12  AbsRel: 5.742 |  1.73x
-LFT_3393             | RMSE:  3.76  AbsRel: 5.493 | RMSE:  5.09  AbsRel: 7.429 |  1.40x
-LFT_3396             | RMSE:  4.83  AbsRel: 5.340 | RMSE:  7.12  AbsRel: 7.518 |  1.46x
-LFT_3395             | RMSE:  4.04  AbsRel: 2.891 | RMSE:  4.15  AbsRel: 5.353 |  2.19x
-LFT_3398             | RMSE:  3.60  AbsRel: 4.105 | RMSE:  4.27  AbsRel: 4.646 |  1.15x
 LFT_3392             | RMSE:  3.01  AbsRel: 3.891 | RMSE:  3.84  AbsRel: 4.767 |  1.27x
-LFT_3399             | RMSE:  2.70  AbsRel: 3.385 | RMSE:  3.09  AbsRel: 3.778 |  1.13x
-LFT_3397             | RMSE:  2.42  AbsRel: 3.225 | RMSE:  2.82  AbsRel: 3.597 |  1.14x
+LFT_3393             | RMSE:  3.76  AbsRel: 5.493 | RMSE:  5.09  AbsRel: 7.429 |  1.40x
 LFT_3394             | RMSE:  2.76  AbsRel: 3.944 | RMSE:  3.66  AbsRel: 4.935 |  1.29x
+LFT_3395             | RMSE:  4.04  AbsRel: 2.891 | RMSE:  4.15  AbsRel: 5.353 |  2.19x
+LFT_3396             | RMSE:  4.83  AbsRel: 5.340 | RMSE:  7.12  AbsRel: 7.518 |  1.46x
+LFT_3397             | RMSE:  2.42  AbsRel: 3.225 | RMSE:  2.82  AbsRel: 3.597 |  1.14x
+LFT_3398             | RMSE:  3.60  AbsRel: 4.105 | RMSE:  4.27  AbsRel: 4.646 |  1.15x
+LFT_3399             | RMSE:  2.70  AbsRel: 3.385 | RMSE:  3.09  AbsRel: 3.778 |  1.13x
 LFT_3400             | RMSE:  5.65  AbsRel: 6.418 | RMSE:  6.34  AbsRel: 7.005 |  1.10x
 LFT_3401             | RMSE:  2.67  AbsRel: 3.713 | RMSE:  3.07  AbsRel: 4.122 |  1.12x
 LFT_3402             | RMSE:  4.48  AbsRel: 4.301 | RMSE:  3.50  AbsRel: 3.524 |  0.84x
 LFT_3403             | RMSE:  3.83  AbsRel: 1.812 | RMSE:  3.06  AbsRel: 3.529 |  2.87x
 LFT_3404             | RMSE:  4.14  AbsRel: 1.907 | RMSE:  3.43  AbsRel: 4.297 |  3.31x
+LFT_3405             | RMSE:  4.75  AbsRel: 5.952 | RMSE:  3.89  AbsRel: 5.152 |  0.88x
 LFT_3406             | RMSE:  3.81  AbsRel: 5.032 | RMSE:  5.19  AbsRel: 8.111 |  1.73x
 LFT_3407             | RMSE:  5.59  AbsRel: 9.677 | RMSE:  5.55  AbsRel: 9.625 |  0.99x
-LFT_3409             | RMSE:  2.71  AbsRel: 3.751 | RMSE:  2.48  AbsRel: 3.556 |  0.94x
-LFT_3405             | RMSE:  4.75  AbsRel: 5.952 | RMSE:  3.89  AbsRel: 5.152 |  0.88x
 LFT_3408             | RMSE:  3.42  AbsRel: 3.068 | RMSE:  3.53  AbsRel: 5.254 |  1.99x
+LFT_3409             | RMSE:  2.71  AbsRel: 3.751 | RMSE:  2.48  AbsRel: 3.556 |  0.94x
 LFT_3410             | RMSE:  2.47  AbsRel: 2.448 | RMSE:  2.31  AbsRel: 3.678 |  1.78x
-LFT_3412             | RMSE:  1.63  AbsRel: 1.685 | RMSE:  1.75  AbsRel: 1.957 |  1.27x
 LFT_3411             | RMSE:  2.33  AbsRel: 1.336 | RMSE:  1.72  AbsRel: 1.845 |  2.20x
+LFT_3412             | RMSE:  1.63  AbsRel: 1.685 | RMSE:  1.75  AbsRel: 1.957 |  1.27x
 LFT_3413             | RMSE:  1.28  AbsRel: 1.463 | RMSE:  1.19  AbsRel: 1.220 |  0.87x
-LFT_3416             | RMSE:  5.23  AbsRel: 4.336 | RMSE:  3.04  AbsRel: 2.544 |  0.64x
 LFT_3414             | RMSE:  1.18  AbsRel: 1.144 | RMSE:  1.21  AbsRel: 1.084 |  0.94x
 LFT_3415             | RMSE:  1.56  AbsRel: 0.929 | RMSE:  1.23  AbsRel: 0.981 |  1.20x
+LFT_3416             | RMSE:  5.23  AbsRel: 4.336 | RMSE:  3.04  AbsRel: 2.544 |  0.64x
 
 ======================================================================
 FINAL DATASET AVERAGES (n=43)
